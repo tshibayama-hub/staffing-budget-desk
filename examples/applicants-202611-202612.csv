@@ -1,0 +1,6 @@
+﻿応募経路,求人URL,応募受付日時,お名前,メールアドレス,年齢,選考状況,拠点・管理番号
+Indeed,https://example.test/one,2026-11-29 09:00:00,架空確認一郎,first@example.test,41,未対応,架空支店／00001
+Indeed,https://example.test/two,2026-12-01 09:00:00,架空確認一郎,first@example.test,41,未対応,架空支店／00002
+Indeed,https://example.test/three,2026-12-02 09:00:00,架空確認一郎,first@example.test,41,面接予定,架空支店／00003
+Indeed,https://example.test/four,2026-12-04 09:00:00,架空確認一郎,first@example.test,41,選考中,別拠点／00007
+求人ボックス,https://example.test/three,2026-12-05 09:00:00,架空確認二郎,second@example.test,51,選考中,00004
