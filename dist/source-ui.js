@@ -1,6 +1,6 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import * as DS from './data-sources.js?v=a101a13b47c5a2b6';
-import * as M from './months.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import * as DS from './data-sources.js?v=8708d85663246715';
+import * as M from './months.js?v=8708d85663246715';
 
 let H,removal=null;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

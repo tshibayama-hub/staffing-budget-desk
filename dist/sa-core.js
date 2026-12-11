@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import {campaignKey} from './budgets.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import {campaignKey} from './budgets.js?v=8708d85663246715';
 
 export const stages=[['people','応募者','応募者数'],['qualified','有効応募','有効応募者数'],['contacted','接触','接触人数'],['registered','登録・面談','登録・面談人数'],['newRegistered','新規登録','新規登録人数'],['proposed','案件提案','案件提案人数'],['decided','就業決定','就業決定人数'],['started','稼働開始','稼働開始人数'],['retained','継続','継続人数']];
 export const goalTypes={qualified:'有効応募を集める',newRegistered:'新規登録を増やす',applications:'応募を増やす',decided:'就業決定を増やす',started:'稼働人数を増やす',retained:'継続・終了補充を確認する',revenue:'売上を伸ばす',profit:'粗利を伸ばす',strategic:'注力案件・取引拡大',other:'その他・確認中'};

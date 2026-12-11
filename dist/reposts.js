@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import {selectableCampaign} from './campaign-routing.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import {selectableCampaign} from './campaign-routing.js?v=8708d85663246715';
 
 export function repostKeys(datasets,links={},overrides={}){
  const signatures=new Map();

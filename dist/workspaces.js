@@ -1,6 +1,6 @@
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import * as M from './months.js?v=a101a13b47c5a2b6';
-import * as SA from './sa-core.js?v=a101a13b47c5a2b6';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import * as M from './months.js?v=8708d85663246715';
+import * as SA from './sa-core.js?v=8708d85663246715';
 export const ROOT_VERSION=2;
 export function emptyRoot(){return {version:2,companies:[{id:'initial-company',name:'最初の会社',branches:[{id:'initial-branch',name:'支店指定なし',data:blankAnalysis()}]}],activeCompany:'initial-company',activeBranch:'initial-branch'};}
 export function blankAnalysis(){return {version:1,priorityScale:2,monthDataVersion:1,followLatest:true,compareAuto:true,monthSlots:[],monthHistory:[],sa:SA.blankSA(),datasets:[],selectedDatasetIds:null,context:{name:'今回の分析',goalType:'efficiency',goal:'',background:'',referral:'',allocationMode:'balanced'},links:{},rejected:[],overrides:{},groups:[],current:'',previous:'',scope:'current',rules:{clickThreshold:100,cvr:.01,minApps:3,targetCPA:0,wasteSpend:3000},budget:'',density:3000,capDensity:true,mode:'current'};}

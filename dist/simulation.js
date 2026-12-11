@@ -1,4 +1,4 @@
-import {validDate} from './core.js?v=a101a13b47c5a2b6';
+import {validDate} from './core.js?v=8708d85663246715';
 
 export const stages=[['qualified','有効応募'],['contact','コンタクト'],['newRegistered','新規登録'],['interview','面談'],['referred','紹介'],['decided','決定']];
 export const goals=[['people','応募者'],...stages];

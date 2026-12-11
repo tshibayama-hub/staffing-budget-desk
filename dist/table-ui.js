@@ -1,4 +1,4 @@
-import * as R from './reports.js?v=a101a13b47c5a2b6';
+import * as R from './reports.js?v=8708d85663246715';
 
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const columns=[['label','名前','text'],...R.metricColumns];

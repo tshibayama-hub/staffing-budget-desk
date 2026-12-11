@@ -1,7 +1,7 @@
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import {budgetSummary} from './budgets.js?v=a101a13b47c5a2b6';
-import * as M from './months.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import {budgetSummary} from './budgets.js?v=8708d85663246715';
+import * as M from './months.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
 
 let H,applicantTarget='',applicantMode='replace',applicantScope='',candidate=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

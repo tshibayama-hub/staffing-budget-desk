@@ -1,6 +1,6 @@
-import {csvParse,norm,canonicalUrl,validDate,resolveKey,categoryJobId,shiftDate} from './core.js?v=a101a13b47c5a2b6';
-import {campaignKey} from './budgets.js?v=a101a13b47c5a2b6';
-import {campaignJobIds} from './campaign-routing.js?v=a101a13b47c5a2b6';
+import {csvParse,norm,canonicalUrl,validDate,resolveKey,categoryJobId,shiftDate} from './core.js?v=8708d85663246715';
+import {campaignKey} from './budgets.js?v=8708d85663246715';
+import {campaignJobIds} from './campaign-routing.js?v=8708d85663246715';
 
 const aliases={route:['応募経路','応募媒体','媒体'],url:['求人URL','応募求人URL','求人詳細URL'],workId:['お仕事ID','仕事ID'],campaignCode:['求人ID','キャンペーンID'],management:['拠点名・管理NO','拠点名・管理番号','拠点・管理番号','拠点・管理NO','拠点名管理番号','拠点名・管理ナンバー','拠点名管理ナンバー'],office:['拠点名'],managementNumber:['管理NO','管理番号','管理ナンバー'],title:['応募職種','求人','求人名'],name:['お名前','氏名','応募者名'],email:['メールアドレス','メール','email'],phone:['電話番号','電話','tel'],age:['年齢','応募時年齢'],birth:['生年月日'],received:['応募受付日時','応募受付日','応募日時','応募日'],status:['選考状況','選考ステータス'],qualification:['有効応募判定','有効判定','有効応募']};
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');

@@ -1,12 +1,12 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import * as K from './cases.js?v=a101a13b47c5a2b6';
-import * as P from './pivot.js?v=a101a13b47c5a2b6';
-import * as R from './reports.js?v=a101a13b47c5a2b6';
-import {hasCampaignName,selectableCampaign} from './campaign-routing.js?v=a101a13b47c5a2b6';
-import * as SA from './sa-core.js?v=a101a13b47c5a2b6';
-import {monthLabel} from './months.js?v=a101a13b47c5a2b6';
-import {coverageNotes,isFullMonth,monthCoverage,previousMonth,spansMultipleMonths} from './report-periods.js?v=a101a13b47c5a2b6';
-import {listingNote,listingSummary} from './listing-status.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import * as K from './cases.js?v=8708d85663246715';
+import * as P from './pivot.js?v=8708d85663246715';
+import * as R from './reports.js?v=8708d85663246715';
+import {hasCampaignName,selectableCampaign} from './campaign-routing.js?v=8708d85663246715';
+import * as SA from './sa-core.js?v=8708d85663246715';
+import {monthLabel} from './months.js?v=8708d85663246715';
+import {coverageNotes,isFullMonth,monthCoverage,previousMonth,spansMultipleMonths} from './report-periods.js?v=8708d85663246715';
+import {listingNote,listingSummary} from './listing-status.js?v=8708d85663246715';
 
 export const sections=[['performance','数値実績'],['applicants','応募者分析'],['funnel','歩留まり'],['actions','対応メモ']];
 export const defaultOptions=()=>({performance:true,applicants:true,funnel:true,actions:true,details:true,internal:false,mode:'jobs'});

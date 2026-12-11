@@ -1,5 +1,5 @@
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
 
 export const validMonth=value=>/^20\d{2}-(0[1-9]|1[0-2])$/.test(String(value||''));
 export const monthOf=d=>C.validDate(d?.start)&&C.validDate(d?.end)&&d.start.slice(0,7)===d.end.slice(0,7)?d.start.slice(0,7):'';

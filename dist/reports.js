@@ -1,5 +1,5 @@
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
 export const metricColumns=[
  ['impressions','表示回数','number'],['cpi','表示単価','yen'],['clicks','クリック数','number'],['ctr','クリック率','percent'],['cpc','クリック単価','yen'],
  ['starts','応募開始数','number'],['asr','応募開始率','percent'],['applications','Indeed応募数','number'],['cvr','Indeed応募率','percent'],['cpa','Indeed応募単価','yen'],['spend','Indeed費用','yen'],

@@ -1,5 +1,5 @@
-import template from './report-template.js?v=a101a13b47c5a2b6';
-import {columnName} from './single-report.js?v=a101a13b47c5a2b6';
+import template from './report-template.js?v=8708d85663246715';
+import {columnName} from './single-report.js?v=8708d85663246715';
 
 const encoder=new TextEncoder();
 const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';

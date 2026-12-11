@@ -1,19 +1,19 @@
-import * as Sim from './simulation.js?v=a101a13b47c5a2b6';
-import * as T from './table-ui.js?v=a101a13b47c5a2b6';
-import {applicantSources,buildMonthReport,coverageNotes,isFullMonth,monthCoverage,monthPeriod,previousMonth,reportMonths,storedApplicantMonths} from './report-periods.js?v=a101a13b47c5a2b6';
-import * as P from './pivot.js?v=a101a13b47c5a2b6';
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import * as M from './months.js?v=a101a13b47c5a2b6';
-import * as K from './cases.js?v=a101a13b47c5a2b6';
-import {combineReposts,repostKeys} from './reposts.js?v=a101a13b47c5a2b6';
-import * as BudgetUI from './budget-ui.js?v=a101a13b47c5a2b6';
-import {validateBudgetBook,campaignKey,budgetRemaining,budgetKinds} from './budgets.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import {hasCampaignName,reviewCampaign,selectableCampaign} from './campaign-routing.js?v=a101a13b47c5a2b6';
-import * as A from './applicants.js?v=a101a13b47c5a2b6';
-import * as R from './reports.js?v=a101a13b47c5a2b6';
-import * as SA from './sa-core.js?v=a101a13b47c5a2b6';
-import {listingStatus} from './listing-status.js?v=a101a13b47c5a2b6';
+import * as Sim from './simulation.js?v=8708d85663246715';
+import * as T from './table-ui.js?v=8708d85663246715';
+import {applicantSources,buildMonthReport,coverageNotes,isFullMonth,monthCoverage,monthPeriod,previousMonth,reportMonths,storedApplicantMonths} from './report-periods.js?v=8708d85663246715';
+import * as P from './pivot.js?v=8708d85663246715';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import * as M from './months.js?v=8708d85663246715';
+import * as K from './cases.js?v=8708d85663246715';
+import {combineReposts,repostKeys} from './reposts.js?v=8708d85663246715';
+import * as BudgetUI from './budget-ui.js?v=8708d85663246715';
+import {validateBudgetBook,campaignKey,budgetRemaining,budgetKinds} from './budgets.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
+import {hasCampaignName,reviewCampaign,selectableCampaign,unifySavedCampaignNames} from './campaign-routing.js?v=8708d85663246715';
+import * as A from './applicants.js?v=8708d85663246715';
+import * as R from './reports.js?v=8708d85663246715';
+import * as SA from './sa-core.js?v=8708d85663246715';
+import {listingStatus} from './listing-status.js?v=8708d85663246715';
 
 let H,campaignCache=null,jobRowsCache=null,groupingPreview=null,cache=null,draft=null,periodCache=new Map(),applicantPage=0,unmatchedPage=0,applicantPeriod='',applicantPicker=null,pickerTimer;
 let multiIdsCache,caseHistoryCache,paidRangeCache,repostCache,jobHistoryCache,unappliedCache;
@@ -82,6 +82,7 @@ function migrateApplicantMetricSettings(data){
 }
 export function validateState(data){
  if(data.combineReposts!==undefined&&typeof data.combineReposts!=='boolean')throw Error('新着更新の集計設定を確認してください。');
+ unifySavedCampaignNames(data);
  migrateApplicantMetricSettings(data);
  Sim.validateBook(data.branchSimulation);validateSharedCampaigns(data.sharedCampaigns);if(data.reportDetailsOpen!==undefined&&(!data.reportDetailsOpen||typeof data.reportDetailsOpen!=='object'||Array.isArray(data.reportDetailsOpen)||Object.entries(data.reportDetailsOpen).some(([key,value])=>!['jobs','jobsCampaign','analysis'].includes(key)||typeof value!=='boolean')))throw Error('表示設定の形式を確認してください。');BM.validateBudgetMonths(data);M.validateMonthly(data);K.validateGrouping(data.caseGrouping);if(data.pivotSettings)P.validateSettings(data.pivotSettings);if(data.campaignReportSettings)validateCampaignSettings(data.campaignReportSettings);if(data.campaignComparison)validateCampaignComparison(data.campaignComparison);SA.validateSA(data);if(data.campaignAgeReferences)A.validateCampaignAgeReferences(data.campaignAgeReferences);if(data.campaignBudgets)validateBudgetBook(data.campaignBudgets);if(data.ageReference)A.parseAgeReference(data.ageReference);if(data.applicantFiles)A.validateApplicantFiles(data.applicantFiles);if(data.feedback&&(!Array.isArray(data.feedback)||data.feedback.length>2000))throw Error('補足の履歴が正しくありません。');if(data.jobFilters&&typeof data.jobFilters!=='object')throw Error('絞り込みの形式が正しくありません。');return data;}
 function reportValues(m,a){

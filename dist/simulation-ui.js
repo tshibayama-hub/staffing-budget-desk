@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import * as Sim from './simulation.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import * as Sim from './simulation.js?v=8708d85663246715';
 
 let H,draft=null,guard='',agreementDraft=null,liveTimer;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

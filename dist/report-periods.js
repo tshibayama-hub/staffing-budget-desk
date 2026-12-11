@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import {validMonth, monthLabel, monthOf, lastDayOf as lastDay} from './months.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import {validMonth, monthLabel, monthOf, lastDayOf as lastDay} from './months.js?v=8708d85663246715';
 
 export const calendarMonth=(date=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).format(date);
 export const spansMultipleMonths=period=>!!period?.monthRange&&period.monthRange.startMonth!==period.monthRange.endMonth;

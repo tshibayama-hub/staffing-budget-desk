@@ -1,12 +1,12 @@
-import * as T from './table-ui.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import * as P from './pivot.js?v=a101a13b47c5a2b6';
-import * as R from './reports.js?v=a101a13b47c5a2b6';
-import * as K from './cases.js?v=a101a13b47c5a2b6';
-import {selectableCampaign} from './campaign-routing.js?v=a101a13b47c5a2b6';
-import {coverageNotes,isFullMonth,monthCoverage,monthPeriod,previousMonth} from './report-periods.js?v=a101a13b47c5a2b6';
-import {monthOf} from './months.js?v=a101a13b47c5a2b6';
-import {listingSummary} from './listing-status.js?v=a101a13b47c5a2b6';
+import * as T from './table-ui.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
+import * as P from './pivot.js?v=8708d85663246715';
+import * as R from './reports.js?v=8708d85663246715';
+import * as K from './cases.js?v=8708d85663246715';
+import {selectableCampaign} from './campaign-routing.js?v=8708d85663246715';
+import {coverageNotes,isFullMonth,monthCoverage,monthPeriod,previousMonth} from './report-periods.js?v=8708d85663246715';
+import {monthOf} from './months.js?v=8708d85663246715';
+import {listingSummary} from './listing-status.js?v=8708d85663246715';
 
 let H,context='',draft=null,model=null,signature='',expanded={},pageIndex=0,detailState=null,detailsOpen=true,settingsOpen;
 let showUnapplied=false,unappliedModel=null;

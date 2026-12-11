@@ -1,8 +1,8 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import * as K from './cases.js?v=a101a13b47c5a2b6';
-import * as R from './reports.js?v=a101a13b47c5a2b6';
-import * as T from './table-ui.js?v=a101a13b47c5a2b6';
-import {hasCampaignName} from './campaign-routing.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
+import * as K from './cases.js?v=8708d85663246715';
+import * as R from './reports.js?v=8708d85663246715';
+import * as T from './table-ui.js?v=8708d85663246715';
+import {hasCampaignName} from './campaign-routing.js?v=8708d85663246715';
 
 export const dimensions=[['title','求人'],['pref','都道府県'],['city','市区町村'],['company','企業名'],['workId','お仕事ID'],['jobId','求人ID'],['employment','雇用形態'],['occupation','職種'],['caseCode','案件コード（求人名から）']];
 export const dimensionLabel=key=>dimensions.find(d=>d[0]===key)?.[1]||key;

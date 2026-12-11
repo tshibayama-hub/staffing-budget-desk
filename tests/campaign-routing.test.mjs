@@ -103,3 +103,24 @@ test('the same job can change category ID across months without duplicating its 
  assert.equal(F.summarizeRows(snapshot.rows).values.spend,400);
 });
 
+
+test('campaign names that differ only by tabs or spaces are one campaign, also inside multi-campaign rows',async()=>{
+ const R=await import('../dist/campaign-routing.js');
+ assert.equal(R.campaignDisplayName('【求人ID-MTK】\t松山支店_支店強化'),'【求人ID-MTK】松山支店_支店強化');
+ assert.equal(R.campaignDisplayName('【求人ID-MTK】   松山支店_支店強化'),R.campaignDisplayName('【求人ID-MTK】松山支店_支店強化'));
+ assert.equal(R.campaignDisplayName('  Tokyo   Office '),'Tokyo Office');
+ assert.equal(R.campaignDisplayName('-'),'-');
+ const dataset={id:'d',start:'2026-12-01',end:'2026-12-11',rows:[
+  {key:'a',campaign:'【求人ID-TKMBST】\t高松ブースト',category:'1,TKMBST'},
+  {key:'b',campaign:'【求人ID-TKMBST】高松ブースト, 【求人ID-MRGBST】\t丸亀ブースト',category:'2,MRGBST'},
+  {key:'c',campaign:'【求人ID-MRGBST】 丸亀ブースト',category:'3,MRGBST'}]};
+ const [unified]=R.unifyCampaignNames([dataset]);
+ assert.deepEqual(unified.rows.map(row=>row.campaign),['【求人ID-TKMBST】高松ブースト','【求人ID-TKMBST】高松ブースト,【求人ID-MRGBST】丸亀ブースト','【求人ID-MRGBST】丸亀ブースト']);
+ assert.equal(dataset.rows[0].campaign,'【求人ID-TKMBST】\t高松ブースト');
+ const [routed]=R.routeCampaigns([unified]);
+ assert.equal(routed.rows[1].campaign,'【求人ID-MRGBST】丸亀ブースト');
+ const saved={sharedCampaigns:['【求人ID-TKMBST】 高松ブースト','【求人ID-TKMBST】高松ブースト'],campaignComparison:{baseline:'【求人ID-A】\t事務',targets:['','【求人ID-B】 受付']}};
+ R.unifySavedCampaignNames(saved);
+ assert.deepEqual(saved.sharedCampaigns,['【求人ID-TKMBST】高松ブースト']);
+ assert.deepEqual(saved.campaignComparison,{baseline:'【求人ID-A】事務',targets:['','【求人ID-B】受付']});
+});

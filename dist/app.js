@@ -1,18 +1,18 @@
-import * as T from './table-ui.js?v=a101a13b47c5a2b6';
-import * as ReportExport from './report-export-ui.js?v=a101a13b47c5a2b6';
-import * as RP from './report-periods.js?v=a101a13b47c5a2b6';
-import {readBackup,createBackup} from './backup.js?v=a101a13b47c5a2b6';
-import * as PU from './pivot-ui.js?v=a101a13b47c5a2b6';
-import * as SU from './source-ui.js?v=a101a13b47c5a2b6';
-import * as BM from './budget-months.js?v=a101a13b47c5a2b6';
-import * as M from './months.js?v=a101a13b47c5a2b6';
-import * as MU from './month-ui.js?v=a101a13b47c5a2b6';
-import * as F from './features.js?v=a101a13b47c5a2b6';
-import * as C from './core.js?v=a101a13b47c5a2b6';
-import {routeCampaigns} from './campaign-routing.js?v=a101a13b47c5a2b6';
-import * as W from './workspaces.js?v=a101a13b47c5a2b6';
-import * as O from './sa-ui.js?v=a101a13b47c5a2b6';
-import {readRoot,writeRoot} from './storage.js?v=a101a13b47c5a2b6';
+import * as T from './table-ui.js?v=8708d85663246715';
+import * as ReportExport from './report-export-ui.js?v=8708d85663246715';
+import * as RP from './report-periods.js?v=8708d85663246715';
+import {readBackup,createBackup} from './backup.js?v=8708d85663246715';
+import * as PU from './pivot-ui.js?v=8708d85663246715';
+import * as SU from './source-ui.js?v=8708d85663246715';
+import * as BM from './budget-months.js?v=8708d85663246715';
+import * as M from './months.js?v=8708d85663246715';
+import * as MU from './month-ui.js?v=8708d85663246715';
+import * as F from './features.js?v=8708d85663246715';
+import * as C from './core.js?v=8708d85663246715';
+import {routeCampaigns,unifyCampaignNames} from './campaign-routing.js?v=8708d85663246715';
+import * as W from './workspaces.js?v=8708d85663246715';
+import * as O from './sa-ui.js?v=8708d85663246715';
+import {readRoot,writeRoot} from './storage.js?v=8708d85663246715';
 const $=s=>document.querySelector(s),STORE='staffing-budget-desk-v1';
 const fmt=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}),dec=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
 const n=x=>x===null||x===undefined?'—':fmt.format(x),yen=x=>x===null||x===undefined?'—':'¥'+n(x),pct=x=>x===null||x===undefined?'—':(x*100).toFixed(2)+'％';
@@ -145,7 +145,7 @@ function save(){
 }
 function datasets(){
  if(datasetCache?.state!==state||datasetCache.datasets!==state.datasets||datasetCache.selection!==state.selectedDatasetIds){
-  datasetCache={state,datasets:state.datasets,selection:state.selectedDatasetIds,value:routeCampaigns(W.analysisDatasets(state))};
+  datasetCache={state,datasets:state.datasets,selection:state.selectedDatasetIds,value:routeCampaigns(unifyCampaignNames(W.analysisDatasets(state)))};
  }
  return datasetCache.value;
 }

@@ -1,4 +1,4 @@
-import * as C from './core.js?v=a101a13b47c5a2b6';
+import * as C from './core.js?v=8708d85663246715';
 
 export function prefixes(value) {
  const entries=String(value??'').normalize('NFKC').toLowerCase().trim().split(/[\s,、]+/u).filter(Boolean);
